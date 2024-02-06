@@ -1,0 +1,20 @@
+function [roots,n_iter] = Newton(x0,a,b,func,funcderiv,tol)
+%Finds all 'resonably spaced' roots of a function in a specified interval
+n_iter=0;
+root = 5;
+roots = []
+for i = 1:length(x0)
+    x = x0(i);
+    while abs(func(x))>tol
+        x = x - func(x)/funcderiv(x);
+        n_iter = n_iter+1;
+    end
+    if abs(x-root)>0.01
+        root = x;
+        roots = [roots, root];
+    end
+end
+%roots = unique(roots);
+roots = roots(roots>a & roots<b);
+
+

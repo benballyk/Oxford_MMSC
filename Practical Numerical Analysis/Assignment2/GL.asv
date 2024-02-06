@@ -1,0 +1,29 @@
+function [integral,xvals,weights] = GL(func,xk,a,b)
+%Uses GL quadrature to integrate given an function, 
+%evaluation points, and interval
+sx = .5*(b-a)*xk +(b+a)/2; %scaling x to interval
+funcvals = func(sx);
+%*scale function arg
+gamma = zeros(1,length(xk));
+for n = 1:(length(xk)-1)
+    gamma_k = (1/2)*1/(sqrt(1-1/(2*n)^2));
+    gamma(n)= gamma_k;
+end
+%gamma(n+1) = (1/2)*1/(sqrt(1-1/(2*length(xk))^2));
+T = diag(gamma,-1) + diag(gamma,1);
+[V,D] = eig(T);
+P0 = 1/sqrt(2);
+weights = zeros(1,length(xk))
+for k = 1:length(D)
+    pol = V(:k)/norm(V(:k));
+    weights = (pol(1)^2)/(P0^2)
+end
+xvals = diag(D);
+sum = 0;
+%Calculate integral
+for i = 1:length(xk)
+    sum = sum + xvals(i)*
+end
+
+
+integralvalue = .5*(b-a)*sum
