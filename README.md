@@ -1,2 +1,2 @@
 # Oxford_MMSC
- Graduate Coursework + Research
+Brief sample of MSc Coursework + case study research.
